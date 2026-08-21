@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noah Baker — Mechanical &amp; Human Factors Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF6;
+    --paper-dim:#F1F1EC;
+    --ink:#1C1E21;
+    --blue:#2B4C7E;
+    --blue-soft:#5C7CA5;
+    --orange:#E8590C;
+    --gray:#686C72;
+    --line:#D7D7D1;
+    --line-strong:#B9B9B1;
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+  }
+
+  /* dimension-line divider motif */
+  .dim-line{
+    height:14px;
+    border-bottom:1px solid var(--line-strong);
+    background-image:repeating-linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px 28px);
+    background-position:bottom left;
+    background-repeat:repeat-x;
+    background-size:28px 8px;
+  }
+  .dim-line.tight{
+    background-size:14px 5px;
+    height:8px;
+  }
+
+  /* nav */
+  header.site-nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(250,250,246,0.94);
+    backdrop-filter:blur(4px);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-brand{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:0.02em;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .nav-brand span{color:var(--blue);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gray);
+    padding-bottom:3px;
+    border-bottom:1px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{
+    color:var(--blue);
+    border-color:var(--blue);
+  }
+
+  /* hero / title block */
+  .hero{padding:64px 0 48px;}
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin:0 0 14px;
+  }
+  h1.name{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:clamp(52px, 8vw, 92px);
+    line-height:0.92;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .affiliation{
+    font-size:17px;
+    color:var(--gray);
+    margin:0 0 22px;
+  }
+  .bio{
+    font-size:16.5px;
+    max-width:52ch;
+    color:#33363B;
+    margin:0 0 28px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:12px 20px;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    background:transparent;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover, .btn.primary:focus-visible{background:var(--blue); border-color:var(--blue);}
+  .btn:not(.primary):hover, .btn:not(.primary):focus-visible{background:var(--ink); color:var(--paper);}
+
+  .title-block{border:1px solid var(--ink); background:var(--paper-dim); margin-top:8px;}
+  .tb-photo{
+    aspect-ratio:4/3;
+    overflow:hidden;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .tb-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .tb-row{display:grid; grid-template-columns:88px 1fr; border-bottom:1px solid var(--line-strong);}
+  .tb-row:last-child{border-bottom:none;}
+  .tb-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--gray);
+    padding:10px 10px;
+    border-right:1px solid var(--line-strong);
+  }
+  .tb-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:10px 12px;
+    word-break:break-word;
+  }
+  .tb-value a{text-decoration:none; border-bottom:1px solid var(--blue-soft); color:var(--blue);}
+  .tb-value a:hover{color:var(--orange); border-color:var(--orange);}
+
+  /* section heads */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    padding:44px 0 14px;
+  }
+  .section-head h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:700;
+    font-size:clamp(32px, 4vw, 44px);
+    margin:0;
+  }
+
+  /* projects grid */
+  section#projects{padding-bottom:30px;}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+    margin-top:20px;
+  }
+  .card{
+    background:var(--paper);
+    display:flex;
+    flex-direction:column;
+    cursor:pointer;
+    border:none;
+    text-align:left;
+    padding:0;
+    color:inherit;
+    transition:background .15s ease;
+  }
+  .card:hover, .card:focus-visible{background:var(--paper-dim);}
+  .card-thumb{
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    background:var(--paper-dim);
+    border-bottom:1px solid var(--line-strong);
+  }
+  .img-error{
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    width:100%; aspect-ratio:4/3; background:#FBEAE3; color:#A6371A;
+    font-size:11px; padding:10px; word-break:break-all;
+  }
+  .card-thumb.placeholder{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blue-soft);
+    background:repeating-linear-gradient(135deg, var(--paper-dim) 0 10px, var(--paper) 10px 20px);
+  }
+  .card-body{padding:20px 22px 24px; display:flex; flex-direction:column; gap:8px; flex-grow:1;}
+  .card-body h3{
+    font-family:'Public Sans', sans-serif;
+    font-weight:700;
+    font-size:17.5px;
+    margin:0;
+    line-height:1.3;
+  }
+  .card-body .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--orange);
+    margin:0;
+  }
+  .card-body .snippet{
+    font-size:14px;
+    color:var(--gray);
+    margin:0;
+    flex-grow:1;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+
+  /* about */
+  section#about{
+    padding:50px 0 60px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  section#about p{max-width:56ch; color:#33363B;}
+  .about-facts{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--gray);
+    border-left:2px solid var(--blue);
+    padding-left:18px;
+  }
+  .about-facts div{padding:6px 0;}
+  .about-facts strong{color:var(--ink); font-weight:500; display:block; margin-bottom:2px;}
+
+  /* footer */
+  footer{border-top:1px solid var(--ink); padding:34px 0 40px;}
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .footer-brand{font-family:'Big Shoulders Display', sans-serif; font-weight:700; font-size:20px;}
+  .footer-links{
+    display:flex; gap:22px; list-style:none; padding:0; margin:0;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .footer-links a{text-decoration:none; color:var(--gray);}
+  .footer-links a:hover{color:var(--orange);}
+  .rev{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--line-strong);}
+
+  /* modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(28,30,33,0.72);
+    display:none; align-items:flex-start; justify-content:center;
+    padding:40px 20px; overflow-y:auto; z-index:200;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--paper);
+    border:1px solid var(--ink);
+    max-width:760px;
+    width:100%;
+    margin-bottom:40px;
+  }
+  .modal-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:26px 28px 18px; border-bottom:1px solid var(--line-strong);
+    gap:16px;
+  }
+  .modal-head h3{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:700;
+    font-size:28px;
+    margin:0 0 6px;
+    line-height:1.05;
+  }
+  .modal-close{
+    background:none; border:1px solid var(--ink); width:34px; height:34px;
+    cursor:pointer; font-size:18px; line-height:1; flex-shrink:0;
+  }
+  .modal-close:hover{background:var(--ink); color:var(--paper);}
+  .modal-body{padding:24px 28px 30px;}
+  .modal-body h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin:26px 0 10px;
+  }
+  .modal-body h4:first-child{margin-top:0;}
+  .modal-body p{margin:0 0 10px; color:#33363B;}
+  .modal-body ul{margin:0 0 10px; padding-left:20px; color:#33363B;}
+  .modal-body ul li{margin-bottom:4px;}
+
+  .gallery-main{
+    position:relative;
+    background:var(--paper-dim);
+    border:1px solid var(--line-strong);
+  }
+  .gallery-main img, .gallery-main video{width:100%; display:block; max-height:440px; object-fit:contain; background:#111;}
+  .gallery-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:rgba(28,30,33,0.75); color:var(--paper);
+    border:none; width:36px; height:36px; cursor:pointer; font-size:16px;
+  }
+  .gallery-nav:hover{background:var(--orange);}
+  .gallery-nav.prev{left:8px;}
+  .gallery-nav.next{right:8px;}
+  .gallery-thumbs{display:flex; gap:6px; margin-top:8px; overflow-x:auto; padding-bottom:4px;}
+  .gallery-thumbs img{
+    width:56px; height:56px; object-fit:cover; cursor:pointer; opacity:0.55;
+    border:1px solid transparent; flex-shrink:0;
+  }
+  .gallery-thumbs img.active{opacity:1; border-color:var(--blue);}
+
+  .doc-list, .link-list{list-style:none; margin:0 0 10px; padding:0;}
+  .doc-list li, .link-list li{margin-bottom:6px;}
+  .doc-list a, .link-list a{
+    text-decoration:none; color:var(--blue); border-bottom:1px solid var(--blue-soft);
+    font-size:14.5px;
+  }
+  .doc-list a:hover, .link-list a:hover{color:var(--orange); border-color:var(--orange);}
+  video.inline-video{width:100%; margin-bottom:10px; background:#111; border:1px solid var(--line-strong);}
+
+  /* responsive */
+  @media (max-width: 860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    section#about{grid-template-columns:1fr;}
+    .nav-links{gap:16px;}
+  }
+  @media (max-width: 560px){
+    .grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    h1.name{font-size:clamp(44px, 14vw, 64px);}
+    .modal-head h3{font-size:23px;}
+  }
+
+  :focus-visible{outline:2px solid var(--orange); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">NOAH<span>·</span>BAKER</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="dim-line tight"></div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-main">
+        <p class="eyebrow">Mechanical &amp; Human Factors Engineer</p>
+        <h1 class="name">Noah<br>Baker</h1>
+        <p class="affiliation">Tufts University — Mechanical Engineering</p>
+        <p class="bio">I design mechanical systems and study how people use them, with a focus on medical devices, robotics, and accessibility. My work sits at the point where a solution has to work, and has to work for the person using it.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="mailto:11.bakernoah@gmail.com" class="btn">Email Me</a>
+        </div>
+      </div>
+
+      <div class="title-block" aria-label="Contact card">
+        <div class="tb-photo">
+          <img src="assets/profile/professional_pfp.png" alt="Noah Baker" onerror="handleImgError(this, 'assets/profile/professional_pfp.png')">
+        </div>
+        <div class="tb-row"><span class="tb-label mono">NAME</span><span class="tb-value">Noah Baker</span></div>
+        <div class="tb-row"><span class="tb-label mono">SCHOOL</span><span class="tb-value">Tufts University</span></div>
+        <div class="tb-row"><span class="tb-label mono">PHONE</span><span class="tb-value"><a href="tel:14255335004">(425) 533-5004</a></span></div>
+        <div class="tb-row"><span class="tb-label mono">EMAIL</span><span class="tb-value"><a href="mailto:11.bakernoah@gmail.com">11.bakernoah@gmail.com</a></span></div>
+        <div class="tb-row"><span class="tb-label mono">LINKEDIN</span><span class="tb-value"><a href="http://www.linkedin.com/in/nbaker55" target="_blank" rel="noopener">/in/nbaker55</a></span></div>
+        <div class="tb-row"><span class="tb-label mono">REV</span><span class="tb-value">2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dim-line"></div>
+
+  <section id="projects" class="wrap">
+    <div class="section-head">
+      <h2>Projects</h2>
+    </div>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <div class="dim-line"></div>
+
+  <section id="about" class="wrap">
+    <div>
+      <p class="eyebrow">About</p>
+      <p style="font-size:17px;">I'm a mechanical and human factors engineering student at Tufts University, and I'm drawn to projects that sit right where good engineering meets good design for people. Most of my work ends up touching medical devices, assistive technology, or robotics, and I care as much about how something holds up in the real world as I do about how it performs on paper.</p>
+    </div>
+    <div class="about-facts">
+      <div><strong>Focus areas</strong>Medical devices, robotics, accessibility</div>
+      <div><strong>Program</strong>Mechanical Engineering, Tufts University</div>
+      <div><strong>Approach</strong>Design grounded in how people actually use a solution</div>
+      <div><strong>Based in</strong>Somerville, MA</div>
+    </div>
+  </section>
+
+  <div class="dim-line"></div>
+
+  <section id="contact" class="wrap" style="padding:44px 0 20px;">
+    <div class="section-head" style="padding-top:0;">
+      <h2>Contact</h2>
+    </div>
+    <p style="max-width:52ch; font-size:16.5px; color:#33363B;">Open to internships, research roles, and collaborations in medical devices, robotics, and accessibility. Reach out any time.</p>
+    <div class="cta-row" style="margin-top:18px;">
+      <a href="mailto:11.bakernoah@gmail.com" class="btn primary">11.bakernoah@gmail.com</a>
+      <a href="tel:14255335004" class="btn">(425) 533-5004</a>
+      <a href="http://www.linkedin.com/in/nbaker55" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="footer-brand">NOAH BAKER</span>
+    <ul class="footer-links">
+      <li><a href="mailto:11.bakernoah@gmail.com">Email</a></li>
+      <li><a href="tel:14255335004">Phone</a></li>
+      <li><a href="http://www.linkedin.com/in/nbaker55" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <span class="rev mono">Updated August 2026</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle"></h3>
+        <p class="tag mono" id="modalTag" style="margin:0; color:var(--orange); font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase;"></p>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   PROJECT DATA
+   -------------------------------------------------------------------------
+   To add a new project: copy one block, paste it at the end of this array,
+   give it the next id number, and fill in its fields. The site always
+   sorts newest (highest id) first automatically, so where you put it in
+   this list doesn't matter.
+
+   THUMBNAIL: the grid always shows the FIRST file in that project's
+   "images" array. To change the thumbnail, just move a different
+   filename to the front of that array.
+
+   File paths are relative to this html file, e.g. an entry "photos/foo.jpg"
+   in the "14-scotch-yoke-embosser" project means the file lives at:
+   assets/14-scotch-yoke-embosser/photos/foo.jpg
+========================================================================= */
+const PROJECTS = [
+  {
+    id: 1,
+    folder: "01-carmichael-hall-temperature-research",
+    title: "Carmichael Hall Temperature Research",
+    tag: "Data Analysis / Electromechanical Design",
+    desc: [
+      "My partner and I wanted to understand more about Carmichael Hall, the oldest building on campus, which had no air conditioning and limited heating. With winter approaching, we set out to measure whether different floors ran at noticeably different temperatures. We built a system of microcontrollers and thermocouples that uploaded readings to a Tufts server, then analyzed the data ourselves."
+    ],
+    links: [],
+    images: ["photos/switch-breadboard-setup.png"], // <-- thumbnail is first entry
+    videos: [],
+    docs: [
+      { label: "Final Report (PDF)", file: "Timothy Sibley & Noah Baker.pdf" }
+    ]
+  },
+  {
+    id: 2,
+    folder: "02-automated-water-dispenser",
+    title: "Automated Water Dispenser",
+    tag: "Electromechanical Design",
+    desc: [
+      "My group set out to apply what we'd learned in coding and circuit design to a device that could genuinely help someone in the kitchen. We wanted something simple: a user enters an amount, and the device dispenses exactly that much water. We built it around a pump, a few switches, and a load cell for precise measurement."
+    ],
+    links: [],
+    images: ["photos/IMG_3223_Original.jpeg"], // <-- thumbnail is first entry
+    videos: [],
+    docs: [
+      { label: "Final Project Writeup (PDF)", file: "Final Project Writeup - EN 1.pdf" }
+    ]
+  },
+  {
+    id: 3,
+    folder: "03-walkability-in-the-us-data-research",
+    title: "Walkability in the U.S. — Data Research",
+    tag: "Data Analysis",
+    desc: [
+      "I used geospatial and numerical data to analyze walkability across the United States, then zoomed in for a closer look at Massachusetts. I also compared walkability against political differences across counties, curious about who ends up affected by these design choices and how."
+    ],
+    links: [],
+    images: [
+      "photos/walkability1.png",
+      "photos/Final Impact Map.png",
+      "photos/walkability2.png",
+      "photos/walkability3.png"
+    ],
+    videos: [],
+    docs: [
+      { label: "Final Report (PDF)", file: "Noah Baker ES2 Final Report .pdf" }
+    ]
+  },
+  {
+    id: 4,
+    folder: "04-motorized-claw",
+    title: "Motorized Claw Decomposition",
+    tag: "Mechanical Analysis",
+    desc: [
+      "I was given an existing device and asked to model each of its parts in SOLIDWORKS from scratch. From there, I assembled the full device and animated both how it functions and how it goes together. The project also included creating formal drawings for individual parts and the overall assembly."
+    ],
+    links: [],
+    images: ["photos/claw-exploded-view.png"], // <-- thumbnail is first entry
+    videos: ["photos/SW-110519.mp4"],
+    docs: [
+      { label: "Drawing — SW-110518 (PDF)", file: "SW-110518.pdf" },
+      { label: "Drawing — SW-110519 (PDF)", file: "SW-110519.pdf" },
+      { label: "Drawing — SW-202204 (PDF)", file: "SW-202204.pdf" },
+      { label: "Drawing — SW-202227 (PDF)", file: "SW-202227.pdf" },
+      { label: "Drawing — SW-202228 (PDF)", file: "SW-202228.pdf" }
+    ]
+  },
+  {
+    id: 5,
+    folder: "05-steadyseat-cane",
+    title: "SteadySeat Assistive Cane",
+    tag: "Human Factors Design",
+    desc: [
+      "My partner, Kaylee Feeney, and I were tasked with applying every human factors method we'd learned that semester to design an ergonomic product with a companion phone app. We designed a mobility cane for elderly users that deploys a seat automatically when it detects the user needs to rest, based on real time biometrics. The companion app tracks those biometrics and can alert loved ones, or first responders if necessary.",
+      "Methods used:"
+    ],
+    descList: [
+      "User and stakeholder trait identification",
+      "Interviews",
+      "Anthropometric design",
+      "User testing"
+    ],
+    links: [
+      { label: "Figma Prototype", url: "https://www.figma.com/proto/ZUeU8EnZq2bOBjkRIzW6mD/SteadySeat-Final?node-id=99-114&t=M5xFChNnYOGeALKa-1&starting-point-node-id=99%3A114" }
+    ],
+    images: [
+      "photos/cane-cad-model.png",
+      "photos/Picture1.png",
+      "photos/Picture2.png",
+      "photos/Screenshot 2025-07-19 125603.png",
+      "photos/Screenshot 2025-07-19 125644.png",
+      "photos/Screenshot 2025-07-19 125711.png",
+      "photos/Screenshot 2025-07-19 125730.png"
+    ],
+    videos: ["photos/SteadySeat.mp4"],
+    docs: [
+      { label: "Final Project Deliverable (PDF)", file: "SteadySeat Final Project Deliverable (ENP64).pdf" },
+      { label: "CAD Assembly (SLDASM)", file: "CANEclosed.SLDASM" }
+    ]
+  },
+  {
+    id: 6,
+    folder: "06-truss-analysis",
+    title: "Truss Analysis",
+    tag: "Structural Analysis",
+    desc: [
+      "For this project, I built a statically determinate truss and calculated the support reactions and each member's internal loads under a range of different loading conditions."
+    ],
+    links: [],
+    images: ["photos/Screenshot 2026-08-20 153155.jpg"],
+    videos: [],
+    docs: [
+      { label: "Project Report (PDF)", file: "ME10 Project1.pdf" }
+    ]
+  },
+  {
+    id: 7,
+    folder: "07-battle-bot-model-1-mousetrap",
+    title: "Battle Bot Model 1 — Mousetrap",
+    tag: "WEAPON OF MASS DISTRUCTION",
+    desc: [
+      "For this one, we threw together a battle bot to compete in a battlebot competition with very little time to prepare. Our weapon mechanism was more flop than fury, but the vibes were immaculate. More refinement is coming next semester to turn this beast into an actual threat."
+    ],
+    links: [],
+    images: [
+      "photos/IMG_6577_Original.jpeg",
+      "photos/IMG_6578_Original.jpeg",
+      "photos/IMG_6579_Original.jpeg",
+      "photos/IMG_6582_Original.jpeg",
+      "photos/IMG_6588_Original.jpeg"
+    ],
+    videos: [],
+    docs: []
+  },
+  {
+    id: 8,
+    folder: "08-low-tech-assistive-reader",
+    title: "Low Tech Assistive Reader",
+    tag: "Assistive Design",
+    desc: [
+      "The goal here was to design a low tech device that could genuinely help someone with a physical or learning disability. Once I built it, I ran a formal critique on the design. An occupational therapist who saw it later asked to use it with her own students."
+    ],
+    links: [],
+    images: [
+      "photos/IMG_6193_Original.jpg",
+      "photos/IMG_6194_Original.jpeg",
+      "photos/IMG_6195_Original.jpeg"
+    ],
+    videos: [],
+    docs: [
+      { label: "Project Writeup (PDF)", file: "AT Low Tech.pdf" }
+    ]
+  },
+  {
+    id: 9,
+    folder: "09-laundry-pod-catapult",
+    title: "Laundry Pod Catapult",
+    tag: "Mechanical / Assistive Design",
+    desc: [
+      "This was a semester long final project. We built a switch activated catapult meant to help medically complex individuals engage more fully in doing laundry. My group combined my mechanical and human factors background with two occupational therapy doctorate students, and we worked closely with our co-designer, Jenna O'Hara, designing for her students at the Kennedy Day School."
+    ],
+    links: [],
+    images: [
+      "photos/IMG_6944_Original.jpeg",
+      "photos/IMG_6943_Original.jpeg",
+      "IMG_6805_Original.jpeg",
+      "IMG_6783_Original.jpeg"
+    ],
+    videos: [
+      "IMG_6807.mov",
+      "photos/IMG_6918.mov",
+      "photos/IMG_7176.mov"
+    ],
+    docs: [
+      { label: "Final Group Project Design (PDF)", file: "Final ATD Group project design.pdf" }
+    ]
+  },
+  {
+    id: 10,
+    folder: "10-medieval-knight-helmet",
+    title: "Medieval Knight Helmet",
+    tag: "Shop Project",
+    desc: [
+      "My group was tasked with using the manufacturing techniques we'd learned in class to build something of our choosing. We made a medieval crusader knight helmet out of aluminum, using the water jet, bending, and shearing methods, plus a lot of drilling and riveting to bring it all together."
+    ],
+    links: [],
+    images: [
+      "photos/IMG_6705_Original.jpeg",
+      "photos/Picture6.png",
+      "photos/IMG_6906_Original.jpeg",
+      "photos/Picture1.png",
+      "photos/Picture2.png",
+      "photos/Picture3.png",
+      "photos/Picture4.png",
+      "photos/Picture5.png"
+    ],
+    videos: [],
+    docs: [
+      { label: "Final Portfolio (PDF)", file: "ME10 Protfolio Final.pdf" }
+    ]
+  },
+  {
+    id: 11,
+    folder: "11-sensory-wall",
+    title: "Sensory Wall",
+    tag: "Assistive Design",
+    desc: [
+      "This project was completed for the Intercollegiate Assistive Technology Hackathon (2026). I worked with two occupational therapy students, with CREST Collaborative, a special education school in Andover, Massachusetts, as our co-designer. We were tasked with building a sensory wall, similar to what you'd see at a children's museum, on a small budget using only the resources available through our programs."
+    ],
+    links: [
+      { label: "Intercollegiate AT Hackathon", url: "https://sites.google.com/view/intercollegiateAThack" }
+    ],
+    images: [
+      "photos/IMG_2793.jpeg",
+      "photos/IMG_2789.jpeg",
+      "photos/Screenshot 2026-08-20 144240.jpg"
+    ],
+    videos: ["photos/IMG_2779.MOV"],
+    docs: []
+  },
+  {
+    id: 12,
+    folder: "12-specialized-walking-desk",
+    title: "Specialized Walking Desk",
+    tag: "Assistive Design",
+    desc: [
+      "For this project, we designed a desk for Mr. Collins, a local middle school teacher with cerebral palsy, who uses a standing desk both to teach and as a walker to get around the school. Drawing on his input and meetings with assistive design experts, we built a desk around two goals: meeting his needs with the desktop features, and giving him a way to lower the desk himself, without needing a student's help."
+    ],
+    links: [],
+    images: [
+      "photos/Picture1.png",
+      "photos/Picture2.png",
+      "photos/Picture3.png",
+      "photos/Picture4.png",
+      "photos/Picture5.png",
+      "photos/Picture6.png",
+      "photos/Picture7.png"
+    ],
+    videos: ["photos/IMG_7330.MOV"],
+    docs: [
+      { label: "Final Design Slides (PDF)", file: "ME40 Final Design Slides.pdf" },
+      { label: "Step Assembly Drawing (SLDDRW)", file: "Step assembly.SLDDRW" }
+    ]
+  },
+  {
+    id: 13,
+    folder: "13-3d-scanned-socket-fabrication-workflow",
+    title: "3D Scanned Socket Fabrication Workflow",
+    tag: "Medical Design",
+    desc: [
+      "For this project, we set out to design a workflow for fabricating customized prosthetic sockets that's affordable, efficient, and simple enough to use without expert experience. We built it at a small scale, using a finger as a stand in for a real residuum, but the idea is that the same method could scale up. More detail is in the final report and presentation below."
+    ],
+    links: [],
+    images: [
+      "photos/IMG_4816.jpeg",
+      "photos/Picture1.png",
+      "photos/Picture2.png",
+      "photos/Picture3.png",
+      "photos/Picture4.png",
+      "photos/Picture5.png",
+      "photos/Picture6.jpg",
+      "photos/Picture7.jpg",
+      "photos/Picture8.png"
+    ],
+    videos: [],
+    docs: [
+      { label: "Final Presentation (PDF)", file: "Prosthetic Finger Socket System Presentation.pdf" },
+      { label: "Final Project Report (PDF)", file: "Prosthetics Final Project.pdf" }
+    ]
+  },
+  {
+    id: 14,
+    folder: "14-scotch-yoke-embosser",
+    title: "Scotch Yoke Embosser",
+    tag: "Mechanical Design",
+    desc: [
+      "For this project, we were randomly assigned a mechanism that translates linear motion into rotational motion, and had to build something around it. We used a simple DC motor to imprint a small piece of tin foil, starting with a rough cardboard concept and ending with a fully functional embosser made from wood, a motor, and a 3D printed die."
+    ],
+    links: [],
+    images: [
+      "photos/IMG_4047.jpeg",
+      "photos/IMG_3865.jpeg",
+      "photos/IMG_4036.jpeg",
+      "photos/IMG_4037.jpeg",
+      "photos/IMG_4038.jpeg",
+      "photos/IMG_4039.jpeg",
+      "photos/IMG_4048.jpeg",
+      "photos/IMG_4049.jpeg",
+      "photos/IMG_4050.jpeg",
+      "photos/IMG_4051.jpeg"
+    ],
+    videos: ["photos/IMG_4053.mp4"],
+    docs: [
+      { label: "Assembly Drawing (PDF)", file: "FINAL Assembly Drawing Scotch Yoke.pdf" },
+      { label: "CAD Assembly (SLDASM)", file: "embosser assembly.SLDASM" }
+    ]
+  }
+];
+
+/* ---------------- rendering ---------------- */
+function assetPath(project, relPath){
+  return encodeURI(`assets/${project.folder}/${relPath}`);
+}
+
+// If an image fails to load, show the path it tried instead of failing silently.
+// This makes folder/filename mismatches easy to spot while you're setting things up.
+function handleImgError(imgEl, path){
+  const box = document.createElement("div");
+  box.className = "img-error mono";
+  box.innerHTML = `Image not found:<br>${path}`;
+  imgEl.replaceWith(box);
+}
+
+function firstSentenceSnippet(desc){
+  const text = desc.join(" ");
+  return text.length > 150 ? text.slice(0, 150).trim() + "…" : text;
+}
+
+function renderGrid(){
+  const grid = document.getElementById("projectGrid");
+  const sorted = [...PROJECTS].sort((a,b) => b.id - a.id); // newest first
+  grid.innerHTML = sorted.map(p => {
+    const thumbPath = p.images && p.images.length ? assetPath(p, p.images[0]) : null;
+    const thumb = thumbPath
+      ? `<img class="card-thumb" src="${thumbPath}" alt="${p.title}" loading="lazy" onerror="handleImgError(this, '${thumbPath}')">`
+      : `<div class="card-thumb placeholder">${p.videos.length ? "Video" : "Documents"}</div>`;
+    return `
+      <button class="card" data-id="${p.id}">
+        ${thumb}
+        <div class="card-body">
+          <h3>${p.title}</h3>
+          <p class="tag">${p.tag}</p>
+          <p class="snippet">${firstSentenceSnippet(p.desc)}</p>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => openModal(Number(card.dataset.id)));
+  });
+}
+
+let currentGalleryIndex = 0;
+let currentGalleryImages = [];
+let currentProject = null;
+
+function openModal(id){
+  const p = PROJECTS.find(x => x.id === id);
+  if(!p) return;
+  currentProject = p;
+  currentGalleryImages = p.images || [];
+  currentGalleryIndex = 0;
+
+  document.getElementById("modalTitle").textContent = p.title;
+  document.getElementById("modalTag").textContent = p.tag;
+
+  const body = document.getElementById("modalBody");
+  let html = "";
+
+  if(currentGalleryImages.length){
+    html += `
+      <h4>Gallery</h4>
+      <div class="gallery-main" id="galleryMain"></div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    `;
+  }
+
+  html += `<h4>Overview</h4>`;
+  html += p.desc.map(para => `<p>${para}</p>`).join("");
+  if(p.descList && p.descList.length){
+    html += `<ul>${p.descList.map(li => `<li>${li}</li>`).join("")}</ul>`;
+  }
+
+  if(p.videos && p.videos.length){
+    html += `<h4>Video</h4>`;
+    p.videos.forEach(v => {
+      const src = assetPath(p, v);
+      html += `
+        <video class="inline-video" controls preload="metadata" src="${src}">
+          Your browser can't play this video file directly.
+        </video>
+        <p style="margin-top:-6px;"><a href="${src}" target="_blank" rel="noopener">Open video in a new tab</a></p>
+      `;
+    });
+  }
+
+  if(p.docs && p.docs.length){
+    html += `<h4>Documents &amp; Files</h4><ul class="doc-list">`;
+    p.docs.forEach(d => {
+      html += `<li><a href="${assetPath(p, d.file)}" target="_blank" rel="noopener">${d.label}</a></li>`;
+    });
+    html += `</ul>`;
+  }
+
+  if(p.links && p.links.length){
+    html += `<h4>Links</h4><ul class="link-list">`;
+    p.links.forEach(l => {
+      html += `<li><a href="${l.url}" target="_blank" rel="noopener">${l.label}</a></li>`;
+    });
+    html += `</ul>`;
+  }
+
+  body.innerHTML = html;
+
+  if(currentGalleryImages.length){
+    renderGalleryMain();
+    renderGalleryThumbs();
+  }
+
+  document.getElementById("modalOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function renderGalleryMain(){
+  const main = document.getElementById("galleryMain");
+  const src = assetPath(currentProject, currentGalleryImages[currentGalleryIndex]);
+  let inner = `<img src="${src}" alt="${currentProject.title}" onerror="handleImgError(this, '${src}')">`;
+  if(currentGalleryImages.length > 1){
+    inner += `
+      <button class="gallery-nav prev" aria-label="Previous image">‹</button>
+      <button class="gallery-nav next" aria-label="Next image">›</button>
+    `;
+  }
+  main.innerHTML = inner;
+  if(currentGalleryImages.length > 1){
+    main.querySelector(".prev").addEventListener("click", () => shiftGallery(-1));
+    main.querySelector(".next").addEventListener("click", () => shiftGallery(1));
+  }
+}
+
+function renderGalleryThumbs(){
+  const thumbs = document.getElementById("galleryThumbs");
+  if(currentGalleryImages.length < 2){ thumbs.innerHTML = ""; return; }
+  thumbs.innerHTML = currentGalleryImages.map((img, i) => {
+    const src = assetPath(currentProject, img);
+    return `<img src="${src}" class="${i === currentGalleryIndex ? "active" : ""}" data-i="${i}" alt="thumbnail" onerror="handleImgError(this, '${src}')">`;
+  }).join("");
+  thumbs.querySelectorAll("img").forEach(img => {
+    img.addEventListener("click", () => {
+      currentGalleryIndex = Number(img.dataset.i);
+      renderGalleryMain();
+      renderGalleryThumbs();
+    });
+  });
+}
+
+function shiftGallery(dir){
+  currentGalleryIndex = (currentGalleryIndex + dir + currentGalleryImages.length) % currentGalleryImages.length;
+  renderGalleryMain();
+  renderGalleryThumbs();
+}
+
+function closeModal(){
+  document.getElementById("modalOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+  document.getElementById("modalBody").innerHTML = "";
+}
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalOverlay").addEventListener("click", (e) => {
+  if(e.target.id === "modalOverlay") closeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if(e.key === "Escape") closeModal();
+  if(document.getElementById("modalOverlay").classList.contains("open")){
+    if(e.key === "ArrowLeft") shiftGallery(-1);
+    if(e.key === "ArrowRight") shiftGallery(1);
+  }
+});
+
+renderGrid();
+</script>
+
+</body>
+</html>
